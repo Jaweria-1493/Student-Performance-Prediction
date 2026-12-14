@@ -4,6 +4,19 @@ First run:  python train_models.py student_performance.csv
 Then run:   streamlit run app.py
 """
 import json
+import os
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+
+
+def find(name):
+    """Find a file in models/, plots/ or the main folder (works with any GitHub upload layout)."""
+    for sub in ("models", "plots", ""):
+        p = os.path.join(BASE, sub, name)
+        if os.path.exists(p):
+            return p
+    return os.path.join(BASE, name)
+
 import numpy as np
 import pandas as pd
 import joblib
@@ -18,17 +31,17 @@ GRADES = ["A", "B", "C", "D", "F"]
 @st.cache_resource
 def load_models():
     return {
-        "Linear Regression": joblib.load("models/linear_regression.joblib"),
-        "Logistic Regression": joblib.load("models/logistic_regression.joblib"),
-        "KNN": joblib.load("models/knn.joblib"),
-        "Decision Tree": joblib.load("models/decision_tree.joblib"),
-        "KMeans": joblib.load("models/kmeans.joblib"),
+        "Linear Regression": joblib.load(find("linear_regression.joblib")),
+        "Logistic Regression": joblib.load(find("logistic_regression.joblib")),
+        "KNN": joblib.load(find("knn.joblib")),
+        "Decision Tree": joblib.load(find("decision_tree.joblib")),
+        "KMeans": joblib.load(find("kmeans.joblib")),
     }
 
 
 @st.cache_data
 def load_results():
-    return json.load(open("results.json"))
+    return json.load(open(find("results.json")))
 
 
 models = load_models()
@@ -89,9 +102,9 @@ elif page == "Dashboard":
 
     st.subheader("Data overview")
     c1, c2, c3 = st.columns(3)
-    c1.image("plots/score_distribution.png", caption="Total score distribution")
-    c2.image("plots/grade_distribution.png", caption="Students per grade")
-    c3.image("plots/correlation.png", caption="Correlation matrix")
+    c1.image(find("score_distribution.png"), caption="Total score distribution")
+    c2.image(find("grade_distribution.png"), caption="Students per grade")
+    c3.image(find("correlation.png"), caption="Correlation matrix")
 
     st.subheader("Supervised models")
     comp = pd.DataFrame({
@@ -103,16 +116,16 @@ elif page == "Dashboard":
     })
     st.dataframe(comp, hide_index=True, width='stretch')
     c1, c2 = st.columns(2)
-    c1.image("plots/model_comparison.png", caption="Model comparison")
-    c2.image("plots/confusion_matrix_best.png", caption="Confusion matrix of best model")
+    c1.image(find("model_comparison.png"), caption="Model comparison")
+    c2.image(find("confusion_matrix_best.png"), caption="Confusion matrix of best model")
     c1, c2 = st.columns(2)
-    c1.image("plots/linear_actual_vs_pred.png", caption="Linear Regression")
-    c2.image("plots/decision_tree.png", caption="Decision Tree")
+    c1.image(find("linear_actual_vs_pred.png"), caption="Linear Regression")
+    c2.image(find("decision_tree.png"), caption="Decision Tree")
 
     st.subheader("K-Means student groups")
     c1, c2 = st.columns(2)
-    c1.image("plots/kmeans_elbow.png", caption="Elbow method and silhouette score")
-    c2.image("plots/kmeans_clusters.png", caption="Three student groups")
+    c1.image(find("kmeans_elbow.png"), caption="Elbow method and silhouette score")
+    c2.image(find("kmeans_clusters.png"), caption="Three student groups")
     st.dataframe(pd.DataFrame(res["kmeans"]["cluster_summary"]).T.rename_axis("Group"),
                  width='stretch')
 
