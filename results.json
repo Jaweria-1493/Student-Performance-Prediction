@@ -1,0 +1,273 @@
+{
+  "rows": 1000000,
+  "columns": 6,
+  "missing_values": 0,
+  "duplicate_rows": 17868,
+  "grade_counts": {
+    "A": 548644,
+    "B": 258174,
+    "C": 141980,
+    "D": 44998,
+    "F": 6204
+  },
+  "describe": {
+    "weekly_self_study_hours": {
+      "count": 1000000.0,
+      "mean": 15.03,
+      "std": 6.9,
+      "min": 0.0,
+      "25%": 10.3,
+      "50%": 15.0,
+      "75%": 19.7,
+      "max": 40.0
+    },
+    "attendance_percentage": {
+      "count": 1000000.0,
+      "mean": 84.71,
+      "std": 9.42,
+      "min": 50.0,
+      "25%": 78.3,
+      "50%": 85.0,
+      "75%": 91.8,
+      "max": 100.0
+    },
+    "class_participation": {
+      "count": 1000000.0,
+      "mean": 5.99,
+      "std": 1.96,
+      "min": 0.0,
+      "25%": 4.7,
+      "50%": 6.0,
+      "75%": 7.3,
+      "max": 10.0
+    },
+    "total_score": {
+      "count": 1000000.0,
+      "mean": 84.28,
+      "std": 15.43,
+      "min": 9.4,
+      "25%": 73.9,
+      "50%": 87.5,
+      "75%": 100.0,
+      "max": 100.0
+    }
+  },
+  "correlation_with_score": {
+    "weekly_self_study_hours": 0.812,
+    "attendance_percentage": -0.001,
+    "class_participation": 0.001,
+    "total_score": 1.0
+  },
+  "train_size": 800000,
+  "test_size": 200000,
+  "linear_regression": {
+    "MAE": 6.53,
+    "RMSE": 8.615,
+    "R2": 0.6888,
+    "coefficients_scaled": {
+      "weekly_self_study_hours": 12.535,
+      "attendance_percentage": -0.003,
+      "class_participation": -0.004
+    }
+  },
+  "logistic_regression": {
+    "accuracy": 0.6958,
+    "precision_macro": 0.4685,
+    "recall_macro": 0.4374,
+    "f1_macro": 0.4496,
+    "confusion_matrix": [
+      [
+        96964,
+        12133,
+        630,
+        2,
+        0
+      ],
+      [
+        18624,
+        26259,
+        6579,
+        173,
+        0
+      ],
+      [
+        1800,
+        11608,
+        12850,
+        2138,
+        0
+      ],
+      [
+        25,
+        997,
+        4899,
+        3078,
+        0
+      ],
+      [
+        0,
+        13,
+        404,
+        824,
+        0
+      ]
+    ],
+    "trained_on_rows": 800000,
+    "tested_on_rows": 200000
+  },
+  "decision_tree": {
+    "accuracy": 0.6958,
+    "precision_macro": 0.4689,
+    "recall_macro": 0.4354,
+    "f1_macro": 0.4485,
+    "confusion_matrix": [
+      [
+        96964,
+        12217,
+        546,
+        2,
+        0
+      ],
+      [
+        18623,
+        26864,
+        5976,
+        172,
+        0
+      ],
+      [
+        1800,
+        12212,
+        12248,
+        2136,
+        0
+      ],
+      [
+        25,
+        1090,
+        4809,
+        3075,
+        0
+      ],
+      [
+        0,
+        14,
+        403,
+        824,
+        0
+      ]
+    ],
+    "trained_on_rows": 800000,
+    "tested_on_rows": 200000,
+    "feature_importance": {
+      "weekly_self_study_hours": 0.9999,
+      "attendance_percentage": 0.0001,
+      "class_participation": 0.0
+    }
+  },
+  "knn": {
+    "accuracy": 0.6844,
+    "precision_macro": 0.4492,
+    "recall_macro": 0.4214,
+    "f1_macro": 0.4322,
+    "confusion_matrix": [
+      [
+        9705,
+        1245,
+        78,
+        0,
+        0
+      ],
+      [
+        1954,
+        2456,
+        694,
+        27,
+        0
+      ],
+      [
+        187,
+        1140,
+        1252,
+        247,
+        0
+      ],
+      [
+        5,
+        130,
+        489,
+        274,
+        0
+      ],
+      [
+        0,
+        2,
+        46,
+        69,
+        0
+      ]
+    ],
+    "trained_on_rows": 80000,
+    "tested_on_rows": 20000,
+    "best_k": 21,
+    "k_scores": {
+      "3": 0.635,
+      "5": 0.655,
+      "7": 0.6642,
+      "11": 0.6737,
+      "15": 0.6795,
+      "21": 0.6844
+    }
+  },
+  "kmeans": {
+    "k": 3,
+    "features_used": [
+      "weekly_self_study_hours",
+      "total_score"
+    ],
+    "inertia": {
+      "2": 148823.9800296973,
+      "3": 90225.44952528304,
+      "4": 64566.53466326745,
+      "5": 51125.53479057112,
+      "6": 43746.36406355008,
+      "7": 37633.36214964013,
+      "8": 32747.524747078507
+    },
+    "silhouette": {
+      "2": 0.5286,
+      "3": 0.4569,
+      "4": 0.4155,
+      "5": 0.3934,
+      "6": 0.3638,
+      "7": 0.3668,
+      "8": 0.367
+    },
+    "cluster_summary": {
+      "Average": {
+        "weekly_self_study_hours": 13.21,
+        "attendance_percentage": 84.69,
+        "class_participation": 5.98,
+        "total_score": 83.0
+      },
+      "High performer": {
+        "weekly_self_study_hours": 21.56,
+        "attendance_percentage": 84.71,
+        "class_participation": 5.99,
+        "total_score": 98.1
+      },
+      "Weak (needs help)": {
+        "weekly_self_study_hours": 6.19,
+        "attendance_percentage": 84.74,
+        "class_participation": 5.98,
+        "total_score": 60.95
+      }
+    },
+    "cluster_sizes": {
+      "High performer": 398183,
+      "Average": 387253,
+      "Weak (needs help)": 214564
+    }
+  },
+  "best_classifier": "logistic_regression"
+}
